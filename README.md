@@ -1,5 +1,7 @@
 # Voice of Customer Analytics • Banking operations
 
+English · [繁體中文](README.zh-TW.md)
+
 **V1 evaluation snapshot** · Power Automate · AI Builder · Microsoft Lists · Power BI
 
 Can a complaints team identify repeated contacts and urgent cases from customer narratives? On 49 scored cases the workflow correctly classified repeat contact 45 times. It flagged only **3 of 7** reference high-urgency cases as High. Two of the four misses also bypassed manual review. This makes urgent-case routing the first priority for improvement.
