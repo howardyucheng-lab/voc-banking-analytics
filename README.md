@@ -1,8 +1,42 @@
-# Banking complaint analytics | From customer narratives to operational decisions
+# AI-powered customer service analytics | Banking complaints
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](README.zh-TW.md) · [Evaluation and workflow tests](docs/model-evaluation.md) · [Reproducible results](evaluation/comparison/results.csv)
 
-**Power Automate · AI Builder · Microsoft Lists · Power BI** | V1 business prototype
+**Power Automate · AI Builder · SharePoint Lists · Power BI**
+
+Three workflows · 13 structured fields · Three Power BI pages · Evaluated through V2.1
+
+**Where do customers have to contact the bank repeatedly?** In the V2.1 evaluation, the model classified 21 of 48 completed analyses as dispute resolution. It found explicit repeat contact in 13 of those 21. The other eight had unknown contact history. An operations analyst can start with those 13 narratives, check the evidence and compare promised follow-ups with actual communication logs before recommending changes.
+
+## From manual coding to a reviewable report
+
+The manual task involves reading complaints, tagging service problems and assembling evidence for a report. The prototype automates the initial classification. Analysts can trace each theme to the underlying text and challenge the label before acting.
+
+```mermaid
+flowchart LR
+    A[Excel complaint batches] --> B[01 Import complaints]
+    B --> C[02 AI analysis]
+    C --> D[ComplaintInsights]
+    D --> E[Power BI]
+    A --> F[03 Model evaluation]
+    F --> G[EvaluationResults]
+```
+
+The evaluation workflow keeps prompt comparisons separate from reporting. It checks duplicate keys, validates outputs and records usage. [See the controls and test outcomes](docs/model-evaluation.md#workflow-and-operational-checks).
+
+## Can the team trust the classification?
+
+V2.1 produced usable output for **48 of 50** complaints. One refusal and one invalid response remain visible. Classification scores use the **46 cases completed by all three versions**.
+
+| Primary service friction | V1 | V2 | V2.1 |
+|---|---:|---:|---:|
+| Accuracy with original labels | 56.52% | 52.17% | 47.83% |
+| Accuracy with stricter rule B | 58.70% | 65.22% | 67.39% |
+| Macro F1 with rule B | 46.21% | 49.92% | 53.86% |
+
+**The ranking changes with the definition of a failed resolution.** Under B, V2.1 found six of seven cases but also flagged nine others incorrectly. Because AI-assisted relabeling followed inspection of the predictions, these are exploratory results. Use the flags to select examples for review. An independent holdout and a V3 design separating service problems from resolution status are planned.
+
+## V1 Power BI walkthrough
 
 Imagine two complaints filed under “Payment and Transfer.” One customer wants to know why a transfer is on hold. The other has called several times and says the bank missed a promised deadline. A volume chart counts two transfers. An operations lead needs to know which case to follow up on first and what to investigate.
 

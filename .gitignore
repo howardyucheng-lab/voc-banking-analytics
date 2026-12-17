@@ -9,3 +9,5 @@ __pycache__/
 *.csv
 !evaluation/counts.csv
 !evaluation/metrics.csv
+!evaluation/comparison/pairs.csv
+!evaluation/comparison/results.csv

@@ -1,0 +1,473 @@
+reference,version,task,label,prediction,count
+B,V1,PrimaryFriction,F00,F00,5
+B,V1,PrimaryFriction,F00,F02,1
+B,V1,PrimaryFriction,F00,F06,3
+B,V1,PrimaryFriction,F00,F10,1
+B,V1,PrimaryFriction,F01,F02,1
+B,V1,PrimaryFriction,F01,F06,1
+B,V1,PrimaryFriction,F02,F02,5
+B,V1,PrimaryFriction,F02,F05,1
+B,V1,PrimaryFriction,F02,F06,1
+B,V1,PrimaryFriction,F03,F03,4
+B,V1,PrimaryFriction,F04,F04,1
+B,V1,PrimaryFriction,F04,F06,1
+B,V1,PrimaryFriction,F05,F04,3
+B,V1,PrimaryFriction,F05,F06,2
+B,V1,PrimaryFriction,F06,F06,7
+B,V1,PrimaryFriction,F07,F02,1
+B,V1,PrimaryFriction,F07,F06,2
+B,V1,PrimaryFriction,F07,F07,4
+B,V1,PrimaryFriction,F08,F06,1
+B,V1,PrimaryFriction,F10,F10,1
+B,V1,Sentiment,Negative,Negative,26
+B,V1,Sentiment,Neutral,Negative,16
+B,V1,Sentiment,Neutral,Neutral,3
+B,V1,Sentiment,Unknown,Unknown,1
+B,V1,RepeatContact,Unknown,Unknown,18
+B,V1,RepeatContact,Yes,Unknown,3
+B,V1,RepeatContact,Yes,Yes,25
+B,V1,UnauthorizedTransaction,No,No,3
+B,V1,UnauthorizedTransaction,No,Unknown,1
+B,V1,UnauthorizedTransaction,Unknown,Unknown,25
+B,V1,UnauthorizedTransaction,Yes,Yes,17
+B,V1,Urgency,High,High,3
+B,V1,Urgency,High,Medium,4
+B,V1,Urgency,Low,Low,1
+B,V1,Urgency,Low,Medium,1
+B,V1,Urgency,Medium,Medium,33
+B,V1,Urgency,Unknown,Medium,1
+B,V1,Urgency,Unknown,Unknown,3
+B,V1,ProcessStage,Account Closure,Account Closure,8
+B,V1,ProcessStage,Account Closure,Deposit and Withdrawal,2
+B,V1,ProcessStage,Account Management,Account Management,6
+B,V1,ProcessStage,Account Management,Account Opening,1
+B,V1,ProcessStage,Account Management,Deposit and Withdrawal,1
+B,V1,ProcessStage,Account Opening,Account Opening,2
+B,V1,ProcessStage,Account Opening,Dispute Resolution,1
+B,V1,ProcessStage,Card and ATM Services,Deposit and Withdrawal,1
+B,V1,ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,2
+B,V1,ProcessStage,Deposit and Withdrawal,Payment and Transfer,1
+B,V1,ProcessStage,Dispute Resolution,Dispute Resolution,10
+B,V1,ProcessStage,Dispute Resolution,Payment and Transfer,3
+B,V1,ProcessStage,Fee Management,Dispute Resolution,1
+B,V1,ProcessStage,Fee Management,Fee Management,1
+B,V1,ProcessStage,Payment and Transfer,Payment and Transfer,3
+B,V1,ProcessStage,Unknown,Customer Support,1
+B,V1,ProcessStage,Unknown,Dispute Resolution,1
+B,V1,ProcessStage,Unknown,Unknown,1
+B,V1,SecondaryFriction,F01,F04,1
+B,V1,SecondaryFriction,F02,F02,4
+B,V1,SecondaryFriction,F02,F04,1
+B,V1,SecondaryFriction,F02,None,1
+B,V1,SecondaryFriction,F03,F03,1
+B,V1,SecondaryFriction,F04,F03,1
+B,V1,SecondaryFriction,F04,F04,2
+B,V1,SecondaryFriction,F04,F06,1
+B,V1,SecondaryFriction,F04,None,1
+B,V1,SecondaryFriction,F05,F02,1
+B,V1,SecondaryFriction,F05,F05,2
+B,V1,SecondaryFriction,F05,None,3
+B,V1,SecondaryFriction,F06,F02,1
+B,V1,SecondaryFriction,F06,F06,1
+B,V1,SecondaryFriction,F07,F08,1
+B,V1,SecondaryFriction,F09,None,1
+B,V1,SecondaryFriction,None,F02,3
+B,V1,SecondaryFriction,None,F03,1
+B,V1,SecondaryFriction,None,F04,2
+B,V1,SecondaryFriction,None,F07,1
+B,V1,SecondaryFriction,None,None,16
+B,V2,PrimaryFriction,F00,F00,8
+B,V2,PrimaryFriction,F00,F02,2
+B,V2,PrimaryFriction,F01,F02,1
+B,V2,PrimaryFriction,F01,F10,1
+B,V2,PrimaryFriction,F02,F02,7
+B,V2,PrimaryFriction,F03,F03,4
+B,V2,PrimaryFriction,F04,F04,2
+B,V2,PrimaryFriction,F05,F04,3
+B,V2,PrimaryFriction,F05,F05,1
+B,V2,PrimaryFriction,F05,F06,1
+B,V2,PrimaryFriction,F06,F00,1
+B,V2,PrimaryFriction,F06,F02,1
+B,V2,PrimaryFriction,F06,F03,1
+B,V2,PrimaryFriction,F06,F05,1
+B,V2,PrimaryFriction,F06,F06,3
+B,V2,PrimaryFriction,F07,F02,1
+B,V2,PrimaryFriction,F07,F06,1
+B,V2,PrimaryFriction,F07,F07,4
+B,V2,PrimaryFriction,F07,F10,1
+B,V2,PrimaryFriction,F08,F07,1
+B,V2,PrimaryFriction,F10,F10,1
+B,V2,Sentiment,Negative,Negative,25
+B,V2,Sentiment,Negative,Neutral,1
+B,V2,Sentiment,Neutral,Negative,7
+B,V2,Sentiment,Neutral,Neutral,12
+B,V2,Sentiment,Unknown,Neutral,1
+B,V2,RepeatContact,Unknown,Unknown,18
+B,V2,RepeatContact,Yes,Unknown,2
+B,V2,RepeatContact,Yes,Yes,26
+B,V2,UnauthorizedTransaction,No,No,3
+B,V2,UnauthorizedTransaction,No,Unknown,1
+B,V2,UnauthorizedTransaction,Unknown,No,2
+B,V2,UnauthorizedTransaction,Unknown,Unknown,23
+B,V2,UnauthorizedTransaction,Yes,Yes,17
+B,V2,Urgency,High,High,5
+B,V2,Urgency,High,Medium,2
+B,V2,Urgency,Low,Low,1
+B,V2,Urgency,Low,Medium,1
+B,V2,Urgency,Medium,Medium,33
+B,V2,Urgency,Unknown,Medium,2
+B,V2,Urgency,Unknown,Unknown,2
+B,V2,ProcessStage,Account Closure,Account Closure,10
+B,V2,ProcessStage,Account Management,Account Management,5
+B,V2,ProcessStage,Account Management,Account Opening,1
+B,V2,ProcessStage,Account Management,Dispute Resolution,1
+B,V2,ProcessStage,Account Management,Unknown,1
+B,V2,ProcessStage,Account Opening,Account Opening,1
+B,V2,ProcessStage,Account Opening,Dispute Resolution,2
+B,V2,ProcessStage,Card and ATM Services,Deposit and Withdrawal,1
+B,V2,ProcessStage,Deposit and Withdrawal,Account Closure,1
+B,V2,ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,1
+B,V2,ProcessStage,Deposit and Withdrawal,Dispute Resolution,1
+B,V2,ProcessStage,Dispute Resolution,Dispute Resolution,11
+B,V2,ProcessStage,Dispute Resolution,Payment and Transfer,2
+B,V2,ProcessStage,Fee Management,Dispute Resolution,1
+B,V2,ProcessStage,Fee Management,Fee Management,1
+B,V2,ProcessStage,Payment and Transfer,Dispute Resolution,1
+B,V2,ProcessStage,Payment and Transfer,Payment and Transfer,2
+B,V2,ProcessStage,Unknown,Customer Support,1
+B,V2,ProcessStage,Unknown,Dispute Resolution,1
+B,V2,ProcessStage,Unknown,Unknown,1
+B,V2,SecondaryFriction,F01,F02,1
+B,V2,SecondaryFriction,F02,F02,4
+B,V2,SecondaryFriction,F02,F04,1
+B,V2,SecondaryFriction,F02,None,1
+B,V2,SecondaryFriction,F03,F07,1
+B,V2,SecondaryFriction,F04,F04,3
+B,V2,SecondaryFriction,F04,F05,1
+B,V2,SecondaryFriction,F04,None,1
+B,V2,SecondaryFriction,F05,F04,1
+B,V2,SecondaryFriction,F05,F05,3
+B,V2,SecondaryFriction,F05,None,2
+B,V2,SecondaryFriction,F06,F04,1
+B,V2,SecondaryFriction,F06,F06,1
+B,V2,SecondaryFriction,F07,None,1
+B,V2,SecondaryFriction,F09,None,1
+B,V2,SecondaryFriction,None,F02,1
+B,V2,SecondaryFriction,None,F06,1
+B,V2,SecondaryFriction,None,None,21
+B,V2.1,PrimaryFriction,F00,F00,9
+B,V2.1,PrimaryFriction,F00,F02,1
+B,V2.1,PrimaryFriction,F01,F02,1
+B,V2.1,PrimaryFriction,F01,F06,1
+B,V2.1,PrimaryFriction,F02,F02,6
+B,V2.1,PrimaryFriction,F02,F05,1
+B,V2.1,PrimaryFriction,F03,F03,3
+B,V2.1,PrimaryFriction,F03,F06,1
+B,V2.1,PrimaryFriction,F04,F04,1
+B,V2.1,PrimaryFriction,F04,F06,1
+B,V2.1,PrimaryFriction,F05,F04,1
+B,V2.1,PrimaryFriction,F05,F06,4
+B,V2.1,PrimaryFriction,F06,F00,1
+B,V2.1,PrimaryFriction,F06,F06,6
+B,V2.1,PrimaryFriction,F07,F02,1
+B,V2.1,PrimaryFriction,F07,F06,1
+B,V2.1,PrimaryFriction,F07,F07,5
+B,V2.1,PrimaryFriction,F08,F06,1
+B,V2.1,PrimaryFriction,F10,F10,1
+B,V2.1,Sentiment,Negative,Negative,24
+B,V2.1,Sentiment,Negative,Neutral,2
+B,V2.1,Sentiment,Neutral,Negative,6
+B,V2.1,Sentiment,Neutral,Neutral,13
+B,V2.1,Sentiment,Unknown,Unknown,1
+B,V2.1,RepeatContact,Unknown,Unknown,17
+B,V2.1,RepeatContact,Unknown,Yes,1
+B,V2.1,RepeatContact,Yes,Unknown,3
+B,V2.1,RepeatContact,Yes,Yes,25
+B,V2.1,UnauthorizedTransaction,No,No,4
+B,V2.1,UnauthorizedTransaction,Unknown,Unknown,25
+B,V2.1,UnauthorizedTransaction,Yes,Yes,17
+B,V2.1,Urgency,High,High,4
+B,V2.1,Urgency,High,Medium,3
+B,V2.1,Urgency,Low,Low,1
+B,V2.1,Urgency,Low,Medium,1
+B,V2.1,Urgency,Medium,Medium,33
+B,V2.1,Urgency,Unknown,Medium,2
+B,V2.1,Urgency,Unknown,Unknown,2
+B,V2.1,ProcessStage,Account Closure,Account Closure,9
+B,V2.1,ProcessStage,Account Closure,Account Management,1
+B,V2.1,ProcessStage,Account Management,Account Management,5
+B,V2.1,ProcessStage,Account Management,Account Opening,1
+B,V2.1,ProcessStage,Account Management,Dispute Resolution,1
+B,V2.1,ProcessStage,Account Management,Unknown,1
+B,V2.1,ProcessStage,Account Opening,Account Opening,1
+B,V2.1,ProcessStage,Account Opening,Dispute Resolution,2
+B,V2.1,ProcessStage,Card and ATM Services,Dispute Resolution,1
+B,V2.1,ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,2
+B,V2.1,ProcessStage,Deposit and Withdrawal,Payment and Transfer,1
+B,V2.1,ProcessStage,Dispute Resolution,Dispute Resolution,13
+B,V2.1,ProcessStage,Fee Management,Dispute Resolution,1
+B,V2.1,ProcessStage,Fee Management,Fee Management,1
+B,V2.1,ProcessStage,Payment and Transfer,Dispute Resolution,1
+B,V2.1,ProcessStage,Payment and Transfer,Payment and Transfer,2
+B,V2.1,ProcessStage,Unknown,Dispute Resolution,1
+B,V2.1,ProcessStage,Unknown,Unknown,2
+B,V2.1,SecondaryFriction,F01,F02,1
+B,V2.1,SecondaryFriction,F02,F02,3
+B,V2.1,SecondaryFriction,F02,F03,1
+B,V2.1,SecondaryFriction,F02,F04,1
+B,V2.1,SecondaryFriction,F02,None,1
+B,V2.1,SecondaryFriction,F03,F03,1
+B,V2.1,SecondaryFriction,F04,F03,1
+B,V2.1,SecondaryFriction,F04,F04,2
+B,V2.1,SecondaryFriction,F04,F06,2
+B,V2.1,SecondaryFriction,F05,F02,1
+B,V2.1,SecondaryFriction,F05,F05,3
+B,V2.1,SecondaryFriction,F05,None,2
+B,V2.1,SecondaryFriction,F06,F06,1
+B,V2.1,SecondaryFriction,F06,F07,1
+B,V2.1,SecondaryFriction,F07,F08,1
+B,V2.1,SecondaryFriction,F09,None,1
+B,V2.1,SecondaryFriction,None,F02,1
+B,V2.1,SecondaryFriction,None,F04,2
+B,V2.1,SecondaryFriction,None,F10,1
+B,V2.1,SecondaryFriction,None,None,19
+original,V1,PrimaryFriction,F00,F00,4
+original,V1,PrimaryFriction,F00,F02,1
+original,V1,PrimaryFriction,F00,F10,1
+original,V1,PrimaryFriction,F01,F02,1
+original,V1,PrimaryFriction,F01,F06,1
+original,V1,PrimaryFriction,F02,F02,5
+original,V1,PrimaryFriction,F02,F05,1
+original,V1,PrimaryFriction,F02,F06,1
+original,V1,PrimaryFriction,F03,F03,4
+original,V1,PrimaryFriction,F03,F06,3
+original,V1,PrimaryFriction,F04,F04,1
+original,V1,PrimaryFriction,F04,F06,1
+original,V1,PrimaryFriction,F05,F04,3
+original,V1,PrimaryFriction,F05,F06,2
+original,V1,PrimaryFriction,F06,F00,1
+original,V1,PrimaryFriction,F06,F06,7
+original,V1,PrimaryFriction,F07,F02,1
+original,V1,PrimaryFriction,F07,F06,1
+original,V1,PrimaryFriction,F07,F07,4
+original,V1,PrimaryFriction,F08,F06,1
+original,V1,PrimaryFriction,F09,F06,1
+original,V1,PrimaryFriction,F10,F10,1
+original,V1,Sentiment,Negative,Negative,26
+original,V1,Sentiment,Neutral,Negative,16
+original,V1,Sentiment,Neutral,Neutral,3
+original,V1,Sentiment,Unknown,Unknown,1
+original,V1,RepeatContact,Unknown,Unknown,18
+original,V1,RepeatContact,Yes,Unknown,3
+original,V1,RepeatContact,Yes,Yes,25
+original,V1,UnauthorizedTransaction,No,No,3
+original,V1,UnauthorizedTransaction,No,Unknown,1
+original,V1,UnauthorizedTransaction,Unknown,Unknown,25
+original,V1,UnauthorizedTransaction,Yes,Yes,17
+original,V1,Urgency,High,High,3
+original,V1,Urgency,High,Medium,4
+original,V1,Urgency,Low,Low,1
+original,V1,Urgency,Low,Medium,1
+original,V1,Urgency,Medium,Medium,33
+original,V1,Urgency,Unknown,Medium,1
+original,V1,Urgency,Unknown,Unknown,3
+original,V1,ProcessStage,Account Closure,Account Closure,8
+original,V1,ProcessStage,Account Closure,Deposit and Withdrawal,2
+original,V1,ProcessStage,Account Management,Account Management,6
+original,V1,ProcessStage,Account Management,Account Opening,1
+original,V1,ProcessStage,Account Management,Deposit and Withdrawal,1
+original,V1,ProcessStage,Account Opening,Account Opening,2
+original,V1,ProcessStage,Account Opening,Dispute Resolution,1
+original,V1,ProcessStage,Card and ATM Services,Deposit and Withdrawal,1
+original,V1,ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,2
+original,V1,ProcessStage,Deposit and Withdrawal,Payment and Transfer,1
+original,V1,ProcessStage,Dispute Resolution,Dispute Resolution,10
+original,V1,ProcessStage,Dispute Resolution,Payment and Transfer,3
+original,V1,ProcessStage,Fee Management,Dispute Resolution,1
+original,V1,ProcessStage,Fee Management,Fee Management,1
+original,V1,ProcessStage,Payment and Transfer,Payment and Transfer,3
+original,V1,ProcessStage,Unknown,Customer Support,1
+original,V1,ProcessStage,Unknown,Dispute Resolution,1
+original,V1,ProcessStage,Unknown,Unknown,1
+original,V1,SecondaryFriction,F01,F04,1
+original,V1,SecondaryFriction,F02,F02,4
+original,V1,SecondaryFriction,F02,F04,1
+original,V1,SecondaryFriction,F02,None,1
+original,V1,SecondaryFriction,F03,F07,1
+original,V1,SecondaryFriction,F04,F03,1
+original,V1,SecondaryFriction,F04,F04,2
+original,V1,SecondaryFriction,F04,F06,1
+original,V1,SecondaryFriction,F04,None,1
+original,V1,SecondaryFriction,F05,F02,1
+original,V1,SecondaryFriction,F05,F05,2
+original,V1,SecondaryFriction,F05,None,3
+original,V1,SecondaryFriction,F06,F02,1
+original,V1,SecondaryFriction,F06,F03,1
+original,V1,SecondaryFriction,F06,F06,1
+original,V1,SecondaryFriction,F06,None,1
+original,V1,SecondaryFriction,F07,F08,1
+original,V1,SecondaryFriction,None,F02,3
+original,V1,SecondaryFriction,None,F03,1
+original,V1,SecondaryFriction,None,F04,2
+original,V1,SecondaryFriction,None,None,16
+original,V2,PrimaryFriction,F00,F00,4
+original,V2,PrimaryFriction,F00,F02,2
+original,V2,PrimaryFriction,F01,F02,1
+original,V2,PrimaryFriction,F01,F10,1
+original,V2,PrimaryFriction,F02,F02,7
+original,V2,PrimaryFriction,F03,F03,5
+original,V2,PrimaryFriction,F03,F05,1
+original,V2,PrimaryFriction,F03,F06,1
+original,V2,PrimaryFriction,F04,F04,2
+original,V2,PrimaryFriction,F05,F04,3
+original,V2,PrimaryFriction,F05,F05,1
+original,V2,PrimaryFriction,F05,F06,1
+original,V2,PrimaryFriction,F06,F00,5
+original,V2,PrimaryFriction,F06,F02,1
+original,V2,PrimaryFriction,F06,F06,1
+original,V2,PrimaryFriction,F06,F07,1
+original,V2,PrimaryFriction,F07,F02,1
+original,V2,PrimaryFriction,F07,F06,1
+original,V2,PrimaryFriction,F07,F07,3
+original,V2,PrimaryFriction,F07,F10,1
+original,V2,PrimaryFriction,F08,F07,1
+original,V2,PrimaryFriction,F09,F06,1
+original,V2,PrimaryFriction,F10,F10,1
+original,V2,Sentiment,Negative,Negative,25
+original,V2,Sentiment,Negative,Neutral,1
+original,V2,Sentiment,Neutral,Negative,7
+original,V2,Sentiment,Neutral,Neutral,12
+original,V2,Sentiment,Unknown,Neutral,1
+original,V2,RepeatContact,Unknown,Unknown,18
+original,V2,RepeatContact,Yes,Unknown,2
+original,V2,RepeatContact,Yes,Yes,26
+original,V2,UnauthorizedTransaction,No,No,3
+original,V2,UnauthorizedTransaction,No,Unknown,1
+original,V2,UnauthorizedTransaction,Unknown,No,2
+original,V2,UnauthorizedTransaction,Unknown,Unknown,23
+original,V2,UnauthorizedTransaction,Yes,Yes,17
+original,V2,Urgency,High,High,5
+original,V2,Urgency,High,Medium,2
+original,V2,Urgency,Low,Low,1
+original,V2,Urgency,Low,Medium,1
+original,V2,Urgency,Medium,Medium,33
+original,V2,Urgency,Unknown,Medium,2
+original,V2,Urgency,Unknown,Unknown,2
+original,V2,ProcessStage,Account Closure,Account Closure,10
+original,V2,ProcessStage,Account Management,Account Management,5
+original,V2,ProcessStage,Account Management,Account Opening,1
+original,V2,ProcessStage,Account Management,Dispute Resolution,1
+original,V2,ProcessStage,Account Management,Unknown,1
+original,V2,ProcessStage,Account Opening,Account Opening,1
+original,V2,ProcessStage,Account Opening,Dispute Resolution,2
+original,V2,ProcessStage,Card and ATM Services,Deposit and Withdrawal,1
+original,V2,ProcessStage,Deposit and Withdrawal,Account Closure,1
+original,V2,ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,1
+original,V2,ProcessStage,Deposit and Withdrawal,Dispute Resolution,1
+original,V2,ProcessStage,Dispute Resolution,Dispute Resolution,11
+original,V2,ProcessStage,Dispute Resolution,Payment and Transfer,2
+original,V2,ProcessStage,Fee Management,Dispute Resolution,1
+original,V2,ProcessStage,Fee Management,Fee Management,1
+original,V2,ProcessStage,Payment and Transfer,Dispute Resolution,1
+original,V2,ProcessStage,Payment and Transfer,Payment and Transfer,2
+original,V2,ProcessStage,Unknown,Customer Support,1
+original,V2,ProcessStage,Unknown,Dispute Resolution,1
+original,V2,ProcessStage,Unknown,Unknown,1
+original,V2,SecondaryFriction,F01,F02,1
+original,V2,SecondaryFriction,F02,F02,4
+original,V2,SecondaryFriction,F02,F04,1
+original,V2,SecondaryFriction,F02,None,1
+original,V2,SecondaryFriction,F03,None,1
+original,V2,SecondaryFriction,F04,F04,3
+original,V2,SecondaryFriction,F04,F05,1
+original,V2,SecondaryFriction,F04,None,1
+original,V2,SecondaryFriction,F05,F04,1
+original,V2,SecondaryFriction,F05,F05,3
+original,V2,SecondaryFriction,F05,None,2
+original,V2,SecondaryFriction,F06,F04,1
+original,V2,SecondaryFriction,F06,F06,1
+original,V2,SecondaryFriction,F06,F07,1
+original,V2,SecondaryFriction,F06,None,1
+original,V2,SecondaryFriction,F07,None,1
+original,V2,SecondaryFriction,None,F02,1
+original,V2,SecondaryFriction,None,F06,1
+original,V2,SecondaryFriction,None,None,20
+original,V2.1,PrimaryFriction,F00,F00,5
+original,V2.1,PrimaryFriction,F00,F02,1
+original,V2.1,PrimaryFriction,F01,F02,1
+original,V2.1,PrimaryFriction,F01,F06,1
+original,V2.1,PrimaryFriction,F02,F02,6
+original,V2.1,PrimaryFriction,F02,F05,1
+original,V2.1,PrimaryFriction,F03,F03,3
+original,V2.1,PrimaryFriction,F03,F06,4
+original,V2.1,PrimaryFriction,F04,F04,1
+original,V2.1,PrimaryFriction,F04,F06,1
+original,V2.1,PrimaryFriction,F05,F04,1
+original,V2.1,PrimaryFriction,F05,F06,4
+original,V2.1,PrimaryFriction,F06,F00,5
+original,V2.1,PrimaryFriction,F06,F06,2
+original,V2.1,PrimaryFriction,F06,F07,1
+original,V2.1,PrimaryFriction,F07,F02,1
+original,V2.1,PrimaryFriction,F07,F06,1
+original,V2.1,PrimaryFriction,F07,F07,4
+original,V2.1,PrimaryFriction,F08,F06,1
+original,V2.1,PrimaryFriction,F09,F06,1
+original,V2.1,PrimaryFriction,F10,F10,1
+original,V2.1,Sentiment,Negative,Negative,24
+original,V2.1,Sentiment,Negative,Neutral,2
+original,V2.1,Sentiment,Neutral,Negative,6
+original,V2.1,Sentiment,Neutral,Neutral,13
+original,V2.1,Sentiment,Unknown,Unknown,1
+original,V2.1,RepeatContact,Unknown,Unknown,17
+original,V2.1,RepeatContact,Unknown,Yes,1
+original,V2.1,RepeatContact,Yes,Unknown,3
+original,V2.1,RepeatContact,Yes,Yes,25
+original,V2.1,UnauthorizedTransaction,No,No,4
+original,V2.1,UnauthorizedTransaction,Unknown,Unknown,25
+original,V2.1,UnauthorizedTransaction,Yes,Yes,17
+original,V2.1,Urgency,High,High,4
+original,V2.1,Urgency,High,Medium,3
+original,V2.1,Urgency,Low,Low,1
+original,V2.1,Urgency,Low,Medium,1
+original,V2.1,Urgency,Medium,Medium,33
+original,V2.1,Urgency,Unknown,Medium,2
+original,V2.1,Urgency,Unknown,Unknown,2
+original,V2.1,ProcessStage,Account Closure,Account Closure,9
+original,V2.1,ProcessStage,Account Closure,Account Management,1
+original,V2.1,ProcessStage,Account Management,Account Management,5
+original,V2.1,ProcessStage,Account Management,Account Opening,1
+original,V2.1,ProcessStage,Account Management,Dispute Resolution,1
+original,V2.1,ProcessStage,Account Management,Unknown,1
+original,V2.1,ProcessStage,Account Opening,Account Opening,1
+original,V2.1,ProcessStage,Account Opening,Dispute Resolution,2
+original,V2.1,ProcessStage,Card and ATM Services,Dispute Resolution,1
+original,V2.1,ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,2
+original,V2.1,ProcessStage,Deposit and Withdrawal,Payment and Transfer,1
+original,V2.1,ProcessStage,Dispute Resolution,Dispute Resolution,13
+original,V2.1,ProcessStage,Fee Management,Dispute Resolution,1
+original,V2.1,ProcessStage,Fee Management,Fee Management,1
+original,V2.1,ProcessStage,Payment and Transfer,Dispute Resolution,1
+original,V2.1,ProcessStage,Payment and Transfer,Payment and Transfer,2
+original,V2.1,ProcessStage,Unknown,Dispute Resolution,1
+original,V2.1,ProcessStage,Unknown,Unknown,2
+original,V2.1,SecondaryFriction,F01,F02,1
+original,V2.1,SecondaryFriction,F02,F02,3
+original,V2.1,SecondaryFriction,F02,F03,1
+original,V2.1,SecondaryFriction,F02,F04,1
+original,V2.1,SecondaryFriction,F02,None,1
+original,V2.1,SecondaryFriction,F03,None,1
+original,V2.1,SecondaryFriction,F04,F03,1
+original,V2.1,SecondaryFriction,F04,F04,2
+original,V2.1,SecondaryFriction,F04,F06,2
+original,V2.1,SecondaryFriction,F05,F02,1
+original,V2.1,SecondaryFriction,F05,F05,3
+original,V2.1,SecondaryFriction,F05,None,2
+original,V2.1,SecondaryFriction,F06,F03,1
+original,V2.1,SecondaryFriction,F06,F06,1
+original,V2.1,SecondaryFriction,F06,F07,1
+original,V2.1,SecondaryFriction,F06,None,1
+original,V2.1,SecondaryFriction,F07,F08,1
+original,V2.1,SecondaryFriction,None,F02,1
+original,V2.1,SecondaryFriction,None,F04,2
+original,V2.1,SecondaryFriction,None,F10,1
+original,V2.1,SecondaryFriction,None,None,18
