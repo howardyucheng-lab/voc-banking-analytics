@@ -1,0 +1,88 @@
+field,reference,prediction,count
+PrimaryFriction,F00,F00,4
+PrimaryFriction,F00,F02,1
+PrimaryFriction,F00,F10,1
+PrimaryFriction,F01,F02,1
+PrimaryFriction,F01,F06,1
+PrimaryFriction,F02,F02,6
+PrimaryFriction,F02,F05,1
+PrimaryFriction,F02,F06,1
+PrimaryFriction,F02,REFUSAL,1
+PrimaryFriction,F03,F03,4
+PrimaryFriction,F03,F06,3
+PrimaryFriction,F04,F04,1
+PrimaryFriction,F04,F06,1
+PrimaryFriction,F05,F04,3
+PrimaryFriction,F05,F06,2
+PrimaryFriction,F06,F00,1
+PrimaryFriction,F06,F06,8
+PrimaryFriction,F06,F07,1
+PrimaryFriction,F07,F02,1
+PrimaryFriction,F07,F06,1
+PrimaryFriction,F07,F07,4
+PrimaryFriction,F08,F06,1
+PrimaryFriction,F09,F06,1
+PrimaryFriction,F10,F10,1
+ProcessStage,Account Closure,Account Closure,9
+ProcessStage,Account Closure,Deposit and Withdrawal,2
+ProcessStage,Account Closure,REFUSAL,1
+ProcessStage,Account Management,Account Management,6
+ProcessStage,Account Management,Account Opening,1
+ProcessStage,Account Management,Deposit and Withdrawal,1
+ProcessStage,Account Opening,Account Opening,2
+ProcessStage,Account Opening,Dispute Resolution,1
+ProcessStage,Card and ATM Services,Deposit and Withdrawal,1
+ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,2
+ProcessStage,Deposit and Withdrawal,Payment and Transfer,1
+ProcessStage,Dispute Resolution,Dispute Resolution,11
+ProcessStage,Dispute Resolution,Payment and Transfer,4
+ProcessStage,Fee Management,Dispute Resolution,1
+ProcessStage,Fee Management,Fee Management,1
+ProcessStage,Payment and Transfer,Payment and Transfer,3
+ProcessStage,Unknown,Customer Support,1
+ProcessStage,Unknown,Dispute Resolution,1
+ProcessStage,Unknown,Unknown,1
+RepeatContact,Unknown,REFUSAL,1
+RepeatContact,Unknown,Unknown,20
+RepeatContact,Yes,Unknown,4
+RepeatContact,Yes,Yes,25
+SecondaryFriction,F01,F04,1
+SecondaryFriction,F02,F02,5
+SecondaryFriction,F02,F04,1
+SecondaryFriction,F02,None,1
+SecondaryFriction,F03,F07,1
+SecondaryFriction,F04,F03,1
+SecondaryFriction,F04,F04,2
+SecondaryFriction,F04,F06,1
+SecondaryFriction,F04,None,1
+SecondaryFriction,F05,F02,1
+SecondaryFriction,F05,F05,2
+SecondaryFriction,F05,None,3
+SecondaryFriction,F06,F02,1
+SecondaryFriction,F06,F03,1
+SecondaryFriction,F06,F06,1
+SecondaryFriction,F06,None,1
+SecondaryFriction,F07,F08,1
+SecondaryFriction,None,F02,3
+SecondaryFriction,None,F03,1
+SecondaryFriction,None,F04,2
+SecondaryFriction,None,None,18
+SecondaryFriction,None,REFUSAL,1
+Sentiment,Negative,Negative,29
+Sentiment,Negative,REFUSAL,1
+Sentiment,Neutral,Negative,16
+Sentiment,Neutral,Neutral,3
+Sentiment,Unknown,Unknown,1
+UnauthorizedTransaction,No,No,3
+UnauthorizedTransaction,No,Unknown,1
+UnauthorizedTransaction,Unknown,REFUSAL,1
+UnauthorizedTransaction,Unknown,Unknown,27
+UnauthorizedTransaction,Yes,Yes,18
+Urgency,High,High,3
+Urgency,High,Medium,4
+Urgency,Low,Low,1
+Urgency,Low,Medium,1
+Urgency,Medium,Medium,36
+Urgency,Medium,REFUSAL,1
+Urgency,Unknown,Medium,1
+Urgency,Unknown,Unknown,3

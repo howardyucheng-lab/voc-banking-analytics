@@ -1,0 +1,11 @@
+.pbi/
+*.pbix
+*.xlsx
+*.xls
+*.zip
+*.log
+.env*
+__pycache__/
+*.csv
+!evaluation/counts.csv
+!evaluation/metrics.csv

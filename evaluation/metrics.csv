@@ -1,0 +1,8 @@
+Field,Hits,Accuracy,Macro F1,Majority baseline,End-to-end
+PrimaryFriction,28/49,57.14%,40.36%,20.41%,56.00%
+ProcessStage,35/49,71.43%,53.39%,30.61%,70.00%
+RepeatContact,45/49,91.84%,91.75%,59.18%,90.00%
+SecondaryFriction,28/49,57.14%,28.17%,48.98%,56.00%
+Sentiment,33/49,67.35%,68.55%,59.18%,66.00%
+UnauthorizedTransaction,48/49,97.96%,94.63%,55.10%,96.00%
+Urgency,43/49,87.76%,76.17%,73.47%,86.00%
