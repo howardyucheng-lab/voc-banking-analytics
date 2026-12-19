@@ -1,0 +1,68 @@
+field,reference,prediction,count
+ProcessStage,Account Closure,Account Closure,10
+ProcessStage,Account Closure,Account Management,1
+ProcessStage,Account Closure,Dispute Resolution,1
+ProcessStage,Account Closure,Payment and Transfer,1
+ProcessStage,Account Management,Account Management,10
+ProcessStage,Account Management,Fee Management,1
+ProcessStage,Account Opening,Account Opening,10
+ProcessStage,Account Opening,Dispute Resolution,1
+ProcessStage,Card and ATM Services,Card and ATM Services,2
+ProcessStage,Card and ATM Services,Dispute Resolution,1
+ProcessStage,Customer Support,Customer Support,1
+ProcessStage,Deposit and Withdrawal,Deposit and Withdrawal,8
+ProcessStage,Deposit and Withdrawal,Dispute Resolution,2
+ProcessStage,Dispute Resolution,Card and ATM Services,1
+ProcessStage,Dispute Resolution,Dispute Resolution,33
+ProcessStage,Fee Management,Fee Management,8
+ProcessStage,Payment and Transfer,Payment and Transfer,3
+RepeatContact,Unknown,Unknown,44
+RepeatContact,Unknown,Yes,1
+RepeatContact,Yes,Unknown,3
+RepeatContact,Yes,Yes,46
+UnauthorizedTransaction,No,No,5
+UnauthorizedTransaction,Unknown,Unknown,52
+UnauthorizedTransaction,Unknown,Yes,4
+UnauthorizedTransaction,Yes,Unknown,1
+UnauthorizedTransaction,Yes,Yes,32
+Urgency,High,High,5
+Urgency,High,Medium,2
+Urgency,Low,Medium,3
+Urgency,Medium,High,8
+Urgency,Medium,Low,1
+Urgency,Medium,Medium,71
+Urgency,Unknown,Medium,4
+PrimaryFriction,F00,F00,18
+PrimaryFriction,F00,F02,3
+PrimaryFriction,F00,F10,2
+PrimaryFriction,F01,F01,2
+PrimaryFriction,F02,F02,7
+PrimaryFriction,F02,F03,1
+PrimaryFriction,F02,F07,1
+PrimaryFriction,F03,F03,6
+PrimaryFriction,F04,F02,2
+PrimaryFriction,F04,F04,4
+PrimaryFriction,F05,F00,1
+PrimaryFriction,F05,F02,1
+PrimaryFriction,F05,F04,2
+PrimaryFriction,F05,F05,3
+PrimaryFriction,F05,F10,1
+PrimaryFriction,F06,F00,1
+PrimaryFriction,F06,F02,1
+PrimaryFriction,F06,F03,2
+PrimaryFriction,F06,F06,6
+PrimaryFriction,F07,F00,1
+PrimaryFriction,F07,F02,2
+PrimaryFriction,F07,F03,1
+PrimaryFriction,F07,F06,1
+PrimaryFriction,F07,F07,12
+PrimaryFriction,F07,F08,2
+PrimaryFriction,F09,F02,1
+PrimaryFriction,F09,F06,2
+PrimaryFriction,F09,F09,1
+PrimaryFriction,F10,F00,1
+PrimaryFriction,F10,F02,1
+PrimaryFriction,F10,F05,1
+PrimaryFriction,F10,F06,1
+PrimaryFriction,F10,F07,1
+PrimaryFriction,F10,F10,2

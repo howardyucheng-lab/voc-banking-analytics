@@ -1,113 +1,105 @@
-# AI-powered customer service analytics | Banking complaints
+# AI-Powered Voice of Customer Analytics
 
-English · [繁體中文](README.zh-TW.md) · [Evaluation and workflow tests](docs/model-evaluation.md) · [Reproducible results](evaluation/comparison/results.csv)
+[繁體中文](README.zh-TW.md) · [100-case evaluation](docs/evaluation-v2.2-latest.md) · [Historical development tests](docs/model-evaluation.md)
 
-**Power Automate · AI Builder · SharePoint Lists · Power BI**
+**Banking customer intelligence | Microsoft Power Platform | Portfolio project**
 
-Three workflows · 13 structured fields · Three Power BI pages · Evaluated through V2.1
+> Transform unstructured customer complaints into evidence-supported service insights, so operations teams can identify recurring problems and decide which processes deserve further investigation.
 
-**Where do customers have to contact the bank repeatedly?** In the V2.1 evaluation, the model classified 21 of 48 completed analyses as dispute resolution. It found explicit repeat contact in 13 of those 21. The other eight had unknown contact history. An operations analyst can start with those 13 narratives, check the evidence and compare promised follow-ups with actual communication logs before recommending changes.
+Existing complaint categories describe what the customer is complaining about: an account closure, a transfer or a fee. The narrative often describes *how the service experience broke down*, including unclear explanations, repeated effort or an unfulfilled remedy. This project extracts those signals and links them back to the existing categories, enabling a process-improvement discussion supported by individual customer evidence.
 
-## From manual coding to a reviewable report
+## Business insights from 180 complaints
 
-The manual task involves reading complaints, tagging service problems and assembling evidence for a report. The prototype automates the initial classification. Analysts can trace each theme to the underlying text and challenge the label before acting.
+The interactive Power BI dashboard covers a selected sample from Wells Fargo, JPMorgan Chase and Bank of America.
+
+| AI-assisted reporting indicator | Result |
+|---|---:|
+| Complaints in the reporting sample | 180 |
+| Completed analyses | 172 (95.56%) |
+| Cases with an identified primary service friction | 151/172 (87.79%) |
+| Distinct identified primary friction types | 10 |
+| Resolution failure among identified friction cases | 62/151 (41.06%) |
+| Repeat contact mentioned | 87/172 (50.58%) |
+| High urgency flagged | 17/172 (9.88%) |
+
+**Investigate resolution follow-through.** Resolution failure was the largest primary friction category, and 40 of its 62 flagged cases also mentioned repeat contact. An operations team could sample the source narratives and check whether promised remedies, follow-ups and closure decisions align with case records.
+
+**Find more specific opportunities within existing complaint categories.** Among the 86 account-management complaints with an identified primary friction, 36 were flagged for resolution failure, 12 for lack of transparency and 10 for operational error. Each points to a different review question: whether remedies were completed, explanations were clear or transaction records were correct.
+
+**Target communication improvements.** Ten of the 13 complaints classified as inconsistent communication also mentioned repeat contact. Review the associated quotes and actual service records to determine whether conflicting answers are creating unnecessary customer effort.
+
+These counts are AI-assisted descriptions of this complaint sample, not independently confirmed operational failures or population-level bank performance. Unknown contact history is not a confirmed negative.
+
+## Four-page Power BI dashboard
+
+### 1. Executive overview
+
+Compare complaint volume over time, primary service friction, banking activity and customer-reported indicators by bank and date.
+
+![Executive overview](assets/dashboard/page-1.webp)
+
+### 2. Customer friction analysis
+
+Use the process-stage-by-friction matrix and urgency or repeat-contact views to identify clusters worth investigating. The live report also supports drilling into individual case summaries and recommended review actions.
+
+![Customer friction aggregate view](assets/dashboard/page-2.webp)
+
+### 3. Beyond existing complaint categories
+
+Cross-reference the original complaint issue with AI-assisted service friction to understand the underlying customer experience. The live report provides supporting narrative excerpts for checking the interpretation. Primary friction remains the basis for the headline counts.
+
+![Original issue and primary service friction matrix](assets/dashboard/page-3.webp)
+
+### 4. AI governance and operational risk
+
+Track completion, refusals, output validation and review requirements separately. In this snapshot, eight cases were refused, 103 were pending review and no outputs were recorded as invalid.
+
+![AI governance aggregate view](assets/dashboard/page-4.webp)
+
+The images show the 180-case reporting snapshot before the last wording adjustments. Aggregate excerpts omit case IDs and individual narratives. The later 100-case evaluation below is a separate dataset, not a new analysis of the displayed dashboard sample.
+
+## Solution architecture
 
 ```mermaid
 flowchart LR
-    A[Excel complaint batches] --> B[01 Import complaints]
-    B --> C[02 AI analysis]
-    C --> D[ComplaintInsights]
-    D --> E[Power BI]
-    A --> F[03 Model evaluation]
-    F --> G[EvaluationResults]
+    A[Excel complaint batches] --> B[VoC 01 import]
+    B --> C[SharePoint complaint records]
+    C --> D[VoC 02 analysis]
+    D --> E[AI-enriched ComplaintInsights]
+    E --> F[Power BI]
+    A --> G[VoC 03 / 03B evaluation]
+    G --> H[EvaluationResults]
+    D --> I[ProcessingErrors]
+    G --> I
 ```
 
-The evaluation workflow keeps prompt comparisons separate from reporting. It checks duplicate keys, validates outputs and records usage. [See the controls and test outcomes](docs/model-evaluation.md#workflow-and-operational-checks).
+- **Power Automate:** batch ingestion, duplicate checks, controlled concurrency, validation and recoverable per-item error logging. A separate evaluation flow prevents repeated model comparisons from inflating complaint volume. VoC 02B is a separate production-analysis prototype.
+- **AI Builder:** evidence-based extraction of 13 analytical fields, including process stage, primary and optional secondary service friction, repeat contact, unauthorized transaction, urgency, supporting quotes, potential process gaps and review suggestions.
+- **SharePoint Lists:** store structured results, review status and errors. Model evaluation also records prompt version, model identifier, token usage and credits.
+- **Power BI:** use original categories alongside AI-derived attributes, filter by context and trace trends back to complaint evidence.
 
-## Can the team trust the classification?
+A bank's actual case records and a human analyst remain necessary for operational conclusions.
 
-V2.1 produced usable output for **48 of 50** complaints. One refusal and one invalid response remain visible. Classification scores use the **46 cases completed by all three versions**.
+## Classification reliability
 
-| Primary service friction | V1 | V2 | V2.1 |
-|---|---:|---:|---:|
-| Accuracy with original labels | 56.52% | 52.17% | 47.83% |
-| Accuracy with stricter rule B | 58.70% | 65.22% | 67.39% |
-| Macro F1 with rule B | 46.21% | 49.92% | 53.86% |
+A separate 100-case evaluation of v2.2-latest against AI-assisted, human-approved reference labels produced 94 valid analyses.
 
-**The ranking changes with the definition of a failed resolution.** Under B, V2.1 found six of seven cases but also flagged nine others incorrectly. Because AI-assisted relabeling followed inspection of the predictions, these are exploratory results. Use the flags to select examples for review. An independent holdout and a V3 design separating service problems from resolution status are planned.
+| Field | Exact matches | Agreement on completed cases |
+|---|---:|---:|
+| Process stage | 85/94 | 90.4% |
+| Repeat contact | 90/94 | 95.7% |
+| Unauthorized transaction | 89/94 | 94.7% |
+| Urgency | 76/94 | 80.9% |
+| Primary service friction | 61/94 | 64.9% |
 
-## V1 Power BI walkthrough
+Six invalid outputs are included as misses in end-to-end agreement (85%, 90%, 89%, 76% and 61% respectively). Primary friction is less reliable than the broader process and contact fields. Review source evidence before treating aggregated friction patterns as operational findings.
 
-Imagine two complaints filed under “Payment and Transfer.” One customer wants to know why a transfer is on hold. The other has called several times and says the bank missed a promised deadline. A volume chart counts two transfers. An operations lead needs to know which case to follow up on first and what to investigate.
+The benchmark predates the final F04 wording adjustment. Its full regression was deferred due to AI quota limits. See the [evaluation notes](docs/evaluation-v2.2-latest.md), [anonymized aggregate counts](evaluation/holdout-100/pairs.csv) and [reproducible metrics](evaluation/holdout-100/metrics.csv). Earlier V1/V2/V2.1 results remain available in the [historical development record](docs/model-evaluation.md).
 
-This project turns those details into fields that teams can filter in Power BI. **Operations leads can identify patterns across complaints. Reviewers can trace a pattern back to individual cases and check the customer’s own words before acting.**
+## Project status
 
-## A walkthrough for an operations review
+A working portfolio prototype with tested automation and an interactive dashboard. Production-scale throughput, measured time savings and realized business improvements have not been established. This repository documents the solution and contains anonymous aggregate evaluation data. The source complaints, personal or tenant identifiers, credentials, deployable cloud flows and local Power BI project files are excluded.
 
-The dashboard covers 130 development and pilot complaints from three banks. AI completed 123 analyses and declined seven. The walkthrough illustrates decisions the report can support. Business outcomes have yet to be measured.
+Data source: selected records from the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).
 
-### 1. Where are customers coming back for help?
-
-Use **Executive Overview** to filter by bank and date, then compare daily complaint volume with repeat contact. AI identified repeat contact in **62 of 123 completed cases (50.41%)**. Start by investigating what prompted those customers to reach out again. Some of the remaining narratives omit contact history, so treating them all as first contacts would overstate what the team knows.
-
-### 2. What should the team investigate first?
-
-In **Customer Friction Analysis**, AI classified 43 cases under “Resolution Failure” (F06). Of those, 27 also showed repeat contact. These 27 cases give the team a focused list to review.
-
-Select a cell in the F06 column of the process-by-friction matrix, for example under Dispute Resolution. Read the summaries and suggested actions below the matrix. Use the complaint ID to check the supporting text in the source record. Did the bank promise a specific remedy that the customer says never arrived? Or did the customer describe uncertainty about progress?
-
-The answer changes the follow-up. A missed promise warrants checking who follows up after a deadline. Unclear progress calls for a review of status notifications. In a separate 50-case evaluation, only 8 of 19 F06 predictions matched the reference label. **The 43 flags are leads for investigation, not a count of confirmed bank failures.**
-
-### 3. How much work still needs human attention?
-
-**AI Governance & Operational Risk** breaks down coverage, refusals and exceptions by bank and batch. **72 of 130 complaints (55.38%) were pending review**, including 65 completed analyses and all seven refusals. This gives the team a starting point for estimating review capacity before increasing batch size.
-
-The 94.62% completion rate measures how often AI returned an analysis. The review queue measures outstanding work. Assessing whether urgent cases slip through requires a separate check against reference labels.
-
-## How the workflow supports decisions
-
-| Stage | What the system does | Operational use |
-|---|---|---|
-| Power Automate import | Reads an Excel batch, checks complaint IDs before calling AI and limits concurrent runs of the same flow | Reduces the risk of duplicate analysis and double counting |
-| AI Builder analysis | Extracts 13 fields, separating the banking activity from service friction, sentiment and urgency, with supporting quotes and suggested actions | Lets reviewers compare different service problems within one activity and check the evidence |
-| Power Automate and Microsoft Lists | Stores results and review flags in `ComplaintInsights` and logs technical failures in `ProcessingErrors` | Reviewers can follow up on complaints while operators trace failed actions and batches |
-| Power Query and Power BI | Retains raw codes, normalizes recognized formats and links complaints to date, bank, process stage and primary friction | Lets teams move from aggregate measures to specific cases for review |
-
-V1 routes cases for review when validation fails, urgency is high or unclear, the customer reports an unauthorized transaction, or repeat contact coincides with F06. Reviewers still need to verify customer accounts and decide whether to act on a suggestion.
-
-## Which judgments can the team rely on?
-
-V1 processed 180 of 882 [CFPB complaints](https://www.consumerfinance.gov/data-research/consumer-complaints/) across development (30), pilot (100) and a separate evaluation (50). The evaluation took 7 minutes 7 seconds. All 50 records were stored, including one refusal, with no new technical errors logged.
-
-| Decision | Evidence from 49 completed evaluations | Recommended use |
-|---|---|---|
-| Which cases deserve a closer look? | Unauthorized transaction labels matched in 48 cases and repeat contact in 45 | Use these signals to build a review list. Verify authorization separately |
-| Can the team rely on AI alone to identify urgent cases? | Urgency matched in 43 cases overall, but AI identified only 3 of 7 high-urgency cases. It rated four Medium, and two bypassed review | Keep human checks and test additional rules for essential funds and immediate hardship |
-| Can negative sentiment rates rank banks? | AI classified 16 of 19 neutral narratives as negative | Sample the original text to distinguish adverse events from expressed sentiment |
-
-<details>
-<summary>Full classification results and reproduction instructions</summary>
-
-| Task | Matches | Accuracy | Macro F1 |
-|---|---:|---:|---:|
-| Unauthorized transaction | 48/49 | 97.96% | 94.63% |
-| Repeat contact | 45/49 | 91.84% | 91.75% |
-| Urgency | 43/49 | 87.76% | 76.17% |
-| Process stage | 35/49 | 71.43% | 53.39% |
-| Sentiment | 33/49 | 67.35% | 68.55% |
-| Primary friction | 28/49 | 57.14% | 40.36% |
-| Secondary friction | 28/49 | 57.14% | 28.17% |
-
-Reference labels were AI-assisted and manually reviewed. Six cases matched all seven fields. Macro F1 weights each label appearing in either references or predictions equally. The majority baseline always predicts the most common reference class. End-to-end accuracy counts the refusal as a miss across all 50 cases.
-
-Run `python evaluation/score.py` with Python 3.9+ from the project root. Compare stdout with [metrics.csv](evaluation/metrics.csv). [counts.csv](evaluation/counts.csv) contains aggregate label pairs for individual tasks only. Joint results, review routing and quotation checks come from the original evaluation. The walkthrough uses the Power BI dashboard snapshot.
-
-</details>
-
-## How to measure business value next
-
-Compare manual and AI-assisted review on fresh complaints held out from development. Track staff minutes per 100 complaints, cases requiring review and the share of high-urgency cases that bypass review. Check the risk of missed urgent cases before drawing conclusions about time savings.
-
-The selected sample contains several classes with only one example. It cannot establish population incidence or overall bank quality. V1 has no verified production deployment or time savings. This repository contains aggregate evaluation data and design documentation. It excludes raw narratives, individual IDs, credentials, tenant configuration, deployable flows and the Power BI project.
-
-[Import controls and RT01–03](docs/import-controls.md) · [Quality findings and RT04–11](docs/quality.md)
+[Import controls](docs/import-controls.md) · [Historical quality checks](docs/quality.md)

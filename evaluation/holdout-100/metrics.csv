@@ -1,0 +1,6 @@
+field,correct,completed,total,completed_accuracy_pct,end_to_end_accuracy_pct
+ProcessStage,85,94,100,90.43,85.00
+RepeatContact,90,94,100,95.74,90.00
+UnauthorizedTransaction,89,94,100,94.68,89.00
+Urgency,76,94,100,80.85,76.00
+PrimaryFriction,61,94,100,64.89,61.00
