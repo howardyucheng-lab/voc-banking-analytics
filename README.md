@@ -176,7 +176,7 @@ Screenshots are anonymized aggregate excerpts of the earlier report before the f
 
 A separate v2.2-latest evaluation compared 100 Holdout complaints to AI-assisted, human-approved reference labels. It returned 94 valid analyses, 6 invalid outputs and no refusals, using 667 AI Builder credits.
 
-| Field | Correct / completed | Agreement on completed | Agreement on all 100 |
+| Field | Correct / completed | Valid-Output Agreement | End-to-End Agreement|
 |---|---:|---:|---:|
 | Process stage | 85/94 | 90.4% | 85% |
 | Repeat contact | 90/94 | 95.7% | 90% |
