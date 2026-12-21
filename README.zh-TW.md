@@ -1,41 +1,54 @@
-# AI 客戶之聲分析｜從客訴文字找出營運改善機會
+# AI 驅動的客戶之聲分析｜從非結構化客訴中發掘營運改善機會
 
 [English](README.md) · [模型評估](docs/evaluation-v2.2-latest.md) · [流程測試](docs/model-evaluation.md)
 
 **客戶洞察 · 銀行營運分析 · Microsoft Power Platform**
 
-透過端到端 AI 輔助分析流程，將非結構化銀行客訴轉為有文字佐證的商業洞察，協助營運團隊辨認反覆出現的服務問題，規劃流程改善的優先順序。
+## 1. 專案概覽
 
-| 報表樣本 | AI 衍生洞察 | 獨立的模型評估流程 |
-|---|---|---|
-| 三家美國大型銀行，180 筆客訴 | 151 筆已識別主要服務痛點，涵蓋 10 類 | 100 筆中 94 筆有效分析，流程階段一致率 90.4%、重複聯繫一致率 95.7% |
+本原型利用 AI 擷取既有客訴分類未涵蓋的服務資訊，將非結構化客訴原文轉換為附有證據的結構化欄位，讓分析人員能依業務流程、服務痛點、重複聯繫提及與急迫程度進行比較。它的用途是找出反覆出現的服務問題，並協助人工營運調查；不是自動化客訴決策、根因確認，或單獨決定改善優先順序的系統。
 
-報表及評估為不同樣本。以上為原型分析結果，非銀行已實現的改善成效。
+180 筆商業展示資料中，172 筆完成分析，151 筆辨識出主要服務痛點，其中 Resolution Failure（補救未落實）62 筆，為最大類別。另一組 100 筆模型評估樣本產生 94 筆有效分析；與 AI 輔助、經人工核可的參考標籤相比，重複聯繫一致率為 95.74%，主要服務痛點一致率為 64.89%。因此，重複聯繫訊號獲得較強支持，痛點排名則必須經分析人員查核。
 
-## 1. 商業問題｜既有客訴分類的局限
+> **證據邊界：** 180 筆是開發、試行及早期評估期間的歷史快照（Dev01：10；Dev02：20；Pilot：100；Eval：50）。100 筆評估使用不同案件，ComplaintID 已離線核對且無重複。該評估曾用於模型迭代與選擇，不是完全獨立的最終盲測。早期 Dashboard 未使用受評估的 v2.2-latest 配置重新分析，後續模型可靠性不能直接套用至早期結果。本專案尚未驗證成本降低、工時節省、ROI 或客戶滿意度提升。
 
-既有客訴問卷或案件系統可以記錄客戶投訴的銀行業務。然而，客戶原文往往包含結構化欄位未涵蓋的服務體驗，例如說明不清、反覆處理或補救承諾未落實。
+## 2. 我的角色與設計決策
 
-| 模擬客訴 | 原始分類 | AI 提取的服務痛點 | 可調查的營運環節 |
+我負責推進並整合商業分析、Power Platform 自動化、Power BI 報表與模型評估。核心設計原則是人機協作：AI 先整理證據，分析人員再判斷問題是否成立及後續行動。
+
+關鍵決策包括：
+
+- 保留原始客訴分類，另以服務痛點作為獨立分析維度；
+- AI 判斷必須附原文證據，讓分析人員能回查客訴內容；
+- 設置 F00「證據不足」與 Unknown，不強迫分類；
+- 將拒答、無效輸出與較高風險案件標記人工覆核；
+- 將模型評估紀錄與報表資料分開，避免版本比較覆寫早期結果；以及
+- 同時報告有效輸出與全部案件的一致率，讓無效輸出保持可見。
+
+## 3. 商業問題
+
+既有客訴分類通常記錄涉及的銀行業務，卻未必呈現服務體驗，例如說明不清、客戶反覆處理，或補救承諾未落實。
+
+| 模擬客訴 | 原始分類 | AI 衍生服務痛點 | 可調查環節 |
 |---|---|---|---|
 | 帳戶遭關閉，但沒有人說明原因。 | Closing an account | 資訊不透明 | 關戶說明 |
 | 我被要求重新提交同樣的文件。 | Closing an account | 客戶反覆處理 | 文件要求 |
-| 銀行承諾退還剩餘款項，但一直沒有入帳。 | Closing an account | 補救未落實 | 承諾事項跟進 |
+| 銀行承諾退還剩餘款項，但一直沒有入帳。 | Closing an account | Resolution Failure（補救未落實） | 承諾事項跟進 |
 
-AI 利用客戶已提供的文字，補充既有分類的分析維度。營運團隊可比較相同業務中的不同服務問題、跨業務尋找共同模式，再回查個案證據，減少逐筆建立分析標籤的需求。
+相近的原始分類背後，可能需要調查完全不同的流程。新增服務痛點維度後，分析人員能比較同一業務內及跨業務的服務問題，再回查客戶原文證據。
 
-## 2. 端到端系統架構
+## 4. 解決方案架構
 
 ```mermaid
 flowchart TD
     A[CFPB 客訴] --> B[Excel Online - RawComplaints]
-    B --> C[Power Automate - 批次控制與防重複]
+    B --> C[Power Automate - 批次與防重複控制]
     C --> D[AI Builder - 客製化 Prompt 與 LLM]
     D --> E[結構化預測]
     E --> F[Power Automate - 驗證及覆核標記]
     F --> G[SharePoint - ComplaintInsights]
     G --> H[Power Query 與 Power BI]
-    B --> I[獨立評估 - VoC 03 / 03B]
+    B --> I[Separate Model Evaluation - VoC 03 / 03B]
     I --> J[版本化 AI Builder Prompt]
     J --> K[SharePoint - EvaluationResults]
     K --> L[離線參考標籤比較]
@@ -44,47 +57,48 @@ flowchart TD
     I -. 例外 .-> M
 ```
 
-上圖為邏輯架構。開發流程包含 VoC 01 匯入（初期也包含 AI 分析）、VoC 02 分析、另建的 VoC 02B 作業分析原型及 VoC 03 / 03B 模型評估。
+本方案包含 VoC 01 匯入、VoC 02 分析、獨立的 VoC 02B 作業分析原型，以及 VoC 03 / 03B 模型評估。流程在開發期間逐步演進，初期匯入流程也包含 AI 分析。
 
 | 階段 | 實作方式 |
 |---|---|
-| 資料匯入 | Excel Online 保存原始客訴編號、銀行、日期、產品、問題、子類別及原文；Power Automate 透過 List rows present in a table 讀取批次。 |
-| 批次控制 | 手動觸發器、批次篩選、TopCount、逐筆迴圈、防重複查詢與並行控制。 |
-| AI 分析 | AI Builder 的 Run a prompt 動作將客訴文字傳給客製化 LLM Prompt，依分類規則及 JSON 格式提取資訊。 |
-| 結果驗證 | Compose 讀取結構化預測，檢查合法值及欄位一致性，記錄分析完成、拒答、無效輸出與覆核需求。 |
-| 資料儲存 | SharePoint Create item 寫入 ComplaintInsights；ProcessingErrors 記錄技術例外，EvaluationResults 隔離模型比較結果。 |
-| 商業分析 | Power Query 保留原始代碼並正規化可辨識的分類格式；Power BI 透過客訴事實表、DAX、切片器、矩陣及個案證據進行分析。 |
+| 資料匯入 | Excel Online 保存客訴中繼資料與原文；Power Automate 讀取選定批次。 |
+| 批次處理 | 手動觸發器、批次篩選、TopCount、逐筆處理、防重複查詢與並行控制。 |
+| AI 擷取 | AI Builder 將每筆原文傳給客製化 LLM Prompt，依分類規則與 JSON Schema 提取資訊。 |
+| 結果驗證 | Compose 驗證合法值與一致性，並記錄狀態及覆核需求。 |
+| 資料儲存 | SharePoint 以 ComplaintInsights 保存報表結果、ProcessingErrors 保存技術例外、EvaluationResults 保存評估結果。 |
+| 商業分析 | Power Query 正規化可辨識代碼並保留原始值；Power BI 提供量值、切片器、矩陣與個案證據。 |
 
-## 3. AI 如何提取商業資訊？
+## 5. AI 資訊擷取
 
-### 證據導向的 Prompt Engineering
+客製化 Prompt 每次處理一筆客訴原文，回傳 13 個結構化欄位。受評估的 v2.2-latest 配置使用 GPT Chat Latest（`prod-gpt-6-chat`）。
 
-AI Builder 的客製化 Prompt 每次輸入一筆客訴，回傳 13 個結構化欄位。不同 Prompt 版本逐步精緻化分析規則；v2.2-latest 評估使用 GPT Chat Latest（`prod-gpt-6-chat`）。
+Prompt 設計要求：
 
-- 區分銀行事件與客戶描述的服務品質，不因不利結果或爭議遭拒直接認定服務失誤。
-- 分別判斷情緒、急迫程度及重複聯繫，資訊不足時保留 Unknown。
-- F06 必須有具體補救行動及補救失敗的證據。
-- 引用連續原文片段作佐證（每則不超過 35 個英文單字），不得虛構內部根本原因或直接決定補償。
+- 區分銀行事件與客戶描述的服務品質；
+- 分別判斷情緒、急迫程度與重複聯繫，證據不足時保留 Unknown；
+- 以不超過 35 個英文單字的連續原文片段支持判斷；以及
+- 不虛構內部根本原因，也不直接決定補償。
 
-### 十類服務痛點
+只有當原文指出具體補救行動、補救承諾或客訴處理行動，並說明該行動未能解決問題、承諾未履行或問題再次發生時，才分類為 **Resolution Failure（F06）**。具體行動或承諾，以及處理失敗的證據，兩者缺一不可。
 
 | 代碼 | 服務痛點 | 代碼 | 服務痛點 |
 |---|---|---|---|
-| F01 | 處理延遲 | F06 | 補救未落實 |
+| F01 | 處理延遲 | F06 | 補救未落實（Resolution Failure） |
 | F02 | 資訊不透明 | F07 | 作業錯誤 |
 | F03 | 說法不一致 | F08 | 數位服務故障 |
 | F04 | 客戶反覆處理 | F09 | 非預期費用 |
 | F05 | 難以取得服務 | F10 | 其他服務痛點 |
 
-**F00 — 證據不足（Insufficient Evidence）** 為另外的保留分類。系統選擇一個主要痛點，僅在有另一項獨立證據時選填次要痛點，核心報表指標沿用主要痛點。歷史報表部分標籤為分類名稱的簡寫。
+**F00「證據不足」**是獨立的保留分類。系統選擇一個主要痛點，僅在有獨立證據時選填次要痛點；核心報表以主要痛點計算。歷史 Dashboard 的部分標籤可能比 Prompt 定義簡短。
 
-### 實例｜原文轉換為 JSON
+<details>
+<summary>範例：客訴原文轉換為結構化 JSON</summary>
 
 模擬客訴：
 
 > I called the bank twice to follow up. The bank confirmed it would refund the fee within five business days. Three weeks later I still have not received the refund.
 
-示意輸出（人工撰寫的範例，非本次重新呼叫模型）：
+示意輸出為人工撰寫，並非重新呼叫模型：
 
 ```json
 {
@@ -104,100 +118,150 @@ AI Builder 的客製化 Prompt 每次輸入一筆客訴，回傳 13 個結構化
 }
 ```
 
-此例將承諾未落實標為主要痛點 F06，另以 RepeatContact 記錄客戶的跟進。AI 提供可統計的欄位、原文佐證及查核建議，不替銀行做出決策。
+Resolution Failure 捕捉未履行的退款承諾，RepeatContact 則另外記錄客戶跟進。模型不替銀行做決策。
 
-例如 Power BI 使用 DAX 計算重複聯繫提及比例：
+</details>
+
+重複聯繫與未授權交易量值是客戶在原文中的提及，不是經銀行紀錄驗證的事件。Unknown 不等同確定沒有發生。
+
+<details>
+<summary>DAX 範例</summary>
 
 ```dax
 Repeat Contact Rate =
 DIVIDE([Repeat Contact Complaints], [AI Completed Complaints])
 ```
 
-分子為已完成分析且 RepeatContact = Yes 的件數，分母為完成分析的件數。Unknown 不等同確定未重複聯繫。
+</details>
 
-## 4. 商業分析成果｜180 筆客訴
+## 6. 商業洞察與 Dashboard
 
-選定樣本來自 Wells Fargo、JPMorgan Chase 與 Bank of America。
+180 筆客訴為選定樣本而非隨機抽樣，不能代表三家銀行整體客訴結構。
 
-| AI 輔助分析指標 | 觀察結果 |
+| 指標 | 結果 |
 |---|---:|
 | 客訴總數 | 180 |
-| 完成分析 | 172（95.56%） |
-| 已識別主要服務痛點 | 151/172（87.79%） |
-| 已識別痛點種類 | 10 |
-| 補救未落實占已識別痛點案件 | 62/151（41.06%） |
-| 提及重複聯繫 | 87/172（50.58%） |
-| 提及未授權交易 | 59/172（34.30%） |
-| 標記高度急迫 | 17/172（9.88%） |
+| 完成分析 | 172 |
+| AI Analysis Coverage | 172/180（95.56%） |
+| 已辨識主要服務痛點 | 151 |
+| Friction Identification Rate | 151/172（87.79%） |
+| 服務痛點類別 | 10 |
+| Resolution Failure | 62/151（41.06%） |
+| Repeat Contact Mention Rate | 87/172（50.58%） |
+| Unauthorized Transaction Mention Rate | 59/172（34.30%） |
+| High Urgency Flag Rate | 17/172（9.88%） |
+| 待人工覆核 | 103/180（57.22%） |
 
-**為什麼 180 筆只識別出 151 筆？** 其中 8 筆 AI 拒答；172 筆完成分析的案件中，有 21 筆因 AI 未找到足夠的具體服務痛點證據而標為 F00，剩餘 151 筆被分為 F01–F10。87.79% 是完成分析案件的痛點識別比例，不代表準確率或召回率。F00 亦不能證明問題不存在，仍可能有 AI 漏判的情況。
+Coverage、Identification Rate 與 Classification Agreement 是不同概念，不能混稱為 Accuracy。8 筆分析遭拒答；172 筆完成分析中，21 筆為 F00，151 筆分為 F01–F10。F00 不證明問題不存在。
 
-### 1. Executive Overview｜營運改善優先順序
+### Executive Overview
 
 ![整體營運概覽](assets/dashboard/page-1.webp)
 
-主要痛點以補救未落實（62 筆）及資訊不透明（29 筆）最多。營運團隊可透過件數分布及業務流程篩選重點，抽查客戶原文與實際服務紀錄，再決定應優先投入的改善資源。
+Resolution Failure（62 筆）與資訊不透明（29 筆）為主要痛點前兩名。分析人員可依件數與流程階段縮小調查範圍，再以原文證據核對內部服務紀錄。
 
-### 2. Customer Friction Analysis｜客戶處理負擔與急迫性
+### Customer Friction Analysis
 
-![服務痛點彙總視圖](assets/dashboard/page-2.webp)
+![客戶服務痛點分析](assets/dashboard/page-2.webp)
 
-62 筆補救未落實中有 40 筆提及重複聯繫；13 筆說法不一致中有 10 筆提及重複聯繫。這些線索支持進一步檢查補救跟進與客服說明的一致性。處理延遲有 3/8 筆（37.5%）高度急迫標記，補救未落實則有 5/62 筆（8.1%）。比例與件數提供不同的調查優先方向，小樣本須謹慎解讀。
+62 筆 Resolution Failure 中有 40 筆提及重複聯繫，13 筆說法不一致中有 10 筆提及重複聯繫，支持進一步調查補救跟進與客服說明一致性。處理延遲有 3/8 筆高度急迫標記（37.5%），Resolution Failure 則為 5/62（8.1%）；小類別比例須謹慎解讀。
 
-### 3. Beyond Existing Complaint Categories｜超越原始分類
+### Beyond Existing Complaint Categories
 
-![原始客訴類別與主要痛點矩陣](assets/dashboard/page-3.webp)
+![原始客訴分類與主要服務痛點矩陣](assets/dashboard/page-3.webp)
 
-原始類別 **Managing an account** 的 86 筆已識別痛點案件中，36 筆被標為補救未落實、12 筆為資訊不透明、10 筆為作業錯誤。同一原始類別背後存在不同服務體驗。分析師可透過篩選後的個案明細及原文佐證，分別調查補救跟進、服務說明及作業紀錄。
+原始分類 **Managing an account** 的 86 筆已辨識痛點案件中，36 筆為 Resolution Failure、12 筆為資訊不透明、10 筆為作業錯誤，顯示同一原始分類背後存在不同服務體驗。
 
-### 4. AI Governance & Operational Risk｜監控分析可用性
+### AI Governance & Operational Risk
 
-![AI 治理彙總視圖](assets/dashboard/page-4.webp)
+![AI 治理與營運風險](assets/dashboard/page-4.webp)
 
-追蹤分析完成、拒答、輸出驗證及人工覆核需求。報表有 8 筆拒答、103 筆待覆核，未記錄無效輸出，可支持估算覆核量及調查批次例外。
+8 筆分析遭拒答，103/180 筆待人工覆核，此快照未記錄無效輸出。57.22% 的覆核比例是重要營運限制；覆核時間、覆核價值與自動化效益均尚未量測。
 
-截圖為最後文字微調前的報表彙總區塊，已排除個案識別資訊及原文。上述均為選定樣本中的 AI 輔助調查線索，並非經核實的銀行實際失誤、銀行品質排名或已實現的營運改善。
+截圖為早期報表的去識別化彙總摘錄。所有發現都是 AI 輔助調查線索，不是經核實的銀行失誤、銀行品質排名或已實現的服務改善。
 
-## 5. 自動化流程與防錯機制
+## 7. 建議營運模式
+
+以下人機協作流程僅為建議，**尚未在企業正式營運環境驗證**：
+
+1. 每週或每月依服務痛點、重複聯繫提及與急迫程度檢視新增客訴。
+2. 優先抽查 Resolution Failure 併同重複聯繫、高度急迫、拒答與無效輸出等較高風險組合。
+3. 以原文證據核對內部服務紀錄，將確認成立的問題交給流程負責人。
+4. 記錄確認成立、誤判、證據不足與改善行動。
+5. 將人工確認標籤版本化，作為後續 Prompt 或模型變更的回歸測試資料。
+
+正式導入前，應量測覆核時間、AI 用量成本、處理延遲，以及覆核實際改變決策的比例。
+
+## 8. AI 可靠性與治理
+
+### 流程控制
 
 | 控制機制 | 實作方式 |
 |---|---|
-| 防重複 | AI 呼叫前查詢既有鍵值；評估以 ComplaintID、Batch、PromptVersion 組成 EvaluationKey。重跑測試確認相同鍵值不新增 AI 呼叫且不覆寫原紀錄。 |
-| 輸入及批次驗證 | 評估流程檢查批次、版本、筆數與實際取得筆數，非法輸入明確終止；並行控制規範已設定流程的循序執行。 |
-| 輸出驗證 | 讀取 `predictionOutput.structuredOutput`，驗證必要欄位、合法分類及一致性，記錄 Completed、AIRefusal、InvalidOutput、驗證原因及覆核標記。 |
-| 例外處理 | Catch Scope 記錄個案關聯、失敗動作、診斷資訊及 RunID，已測試單筆失敗後繼續處理下一筆。即使 Flow 整體成功仍須勾稽錯誤清單。 |
-| 版本及用量紀錄 | EvaluationResults 的 27 欄映射記錄各版本分析結果、模型、Prompt/Completion Tokens 及 AI/Copilot Credits。 |
+| 防重複 | AI 呼叫前查詢既有鍵值；評估鍵由 ComplaintID、Batch 與 PromptVersion 組成，重跑會跳過 AI 並保留原紀錄。 |
+| 輸入與批次驗證 | 驗證批次、版本與筆數；非法輸入明確終止，並以並行控制規範循序處理。 |
+| 輸出驗證 | 檢查欄位、合法分類與一致性，並記錄狀態、驗證原因及覆核標記。 |
+| 錯誤處理 | Catch Scope 記錄個案、失敗動作、診斷資訊與 RunID；單筆失敗後可繼續處理，但仍須勾稽錯誤紀錄。 |
+| 版本與用量紀錄 | EvaluationResults 以 27 欄映射記錄版本、模型、Tokens 與 Credits。 |
 
-[匯入控制](docs/import-controls.md) · [歷史品質測試](docs/quality.md) · [RT12–RT17](docs/model-evaluation.md#workflow-and-operational-checks)。最新配置尚未重跑完整測試套件。
+[匯入控制](docs/import-controls.md) · [品質檢查](docs/quality.md) · [RT12–RT17](docs/model-evaluation.md#workflow-and-operational-checks)。最新配置尚未重跑完整測試套件。
 
-## 6. AI 可靠性評估
+### Separate 100-Case Benchmark
 
-獨立的 v2.2-latest 評估以 100 筆 Holdout 客訴與 AI 輔助、經人工核可的參考標籤比較，產生 94 筆有效分析、6 筆無效輸出、0 筆拒答，紀錄使用 667 AI Builder Credits。
+受評估的 v2.2-latest 配置在 100 筆不同客訴上產生 94 筆有效分析、6 筆無效輸出與 0 筆拒答，紀錄使用 667 AI Builder Credits。6 筆無效輸出的次要痛點欄位均為 F00。
 
-| 分類項目 | 與參考標籤一致 | 有效分析一致率 | 全部 100 筆一致率 |
+| 分類項目 | 相符筆數 | 有效輸出一致率 | 全部案件一致率 |
 |---|---:|---:|---:|
-| 銀行業務流程階段 | 85/94 | 90.4% | 85% |
-| 重複聯繫 | 90/94 | 95.7% | 90% |
-| 未授權交易 | 89/94 | 94.7% | 89% |
-| 急迫程度 | 76/94 | 80.9% | 76% |
-| 主要服務痛點 | 61/94 | 64.9% | 61% |
+| Process Stage | 85/94 | 90.43% | 85% |
+| Repeat Contact | 90/94 | 95.74% | 90% |
+| Unauthorized Transaction | 89/94 | 94.68% | 89% |
+| Urgency | 76/94 | 80.85% | 76% |
+| Primary Friction | 61/94 | 64.89% | 61% |
 
-主要痛點的分類可靠性仍較低，解讀彙總分布時應查核原文。本評估衡量參考標籤一致性，非獨立查證或雙人盲測。急迫度一致率亦不足以證明自動分流安全；全部 100 筆的分母將無效輸出計為未命中。
+這些數字是與參考標籤的一致率，不是獨立驗證或雙人盲測。全部案件分母將無效輸出計為未相符。由於評估曾用於模型迭代與選擇，結果可能比完全獨立的最終測試樂觀。
 
-此評估早於最後 F04 規則微調，AI 額度限制導致完整回歸測試尚未完成。較早的 180 筆報表也未以後續模型重新生成。
 
-可用 Python 3.9+ 重算匿名彙總配對指標：
+**為什麼主要痛點一致率較低？** 此指標要求單一主要標籤完全相同，但一件客訴可能同時包含多個重疊痛點，次要痛點也不會獲得部分分數。已觀察到的型態包括資訊不透明被高估（AI 18 筆、參考標籤 9 筆）、作業錯誤被低估（14 對 19 筆），以及 Resolution Failure 總數同為 10 筆、實際卻只有 6 筆案件相符；一致率亦由 Batch 1 的 77.08% 降至 Batch 2 的 52.17%。由於參考標籤是 AI 輔助、經人工核可，而非雙人盲測，不一致可能同時反映分類邊界或標註模糊，以及模型錯誤。在未公開 confusion matrix 並完成個案錯誤檢視前，這些只能視為可能因素，不能宣稱為已證實根因。
 
-```sh
-python evaluation/holdout-100/score.py
-```
+### 商業洞察可靠性
 
-[評估方法](docs/evaluation-v2.2-latest.md) · [匿名彙總配對](evaluation/holdout-100/pairs.csv) · [分類指標](evaluation/holdout-100/metrics.csv) · [歷史模型比較](docs/model-evaluation.md)
+對 94 筆有效案件進行離線分析，排除 F00 並將十類實質痛點重新正規化後：
 
-## 7. 專案成果與應用邊界
+- Spearman Rank Correlation：**0.786**
+- Top-3 Overlap：**2–3/3**，受並列名次影響
+- Top-5 Overlap：**3/5**
+- Total Variation Distance（TVD）：**20.54%**
 
-目前為整合商業分析、LLM 資訊提取、低程式碼自動化、資料建模及 AI 品質評估的可展示原型。尚未實測正式營運規模下的處理能力、工時節省或投資報酬。作業分析原型曾遇到 AI 額度限制；Copilot Studio Agent 為可能的後續延伸方向，尚未實作。
+TVD 是分布距離，**1 − TVD 不是商業分析準確率**。High Urgency Precision 為 38.46%（5/13），Recall 為 71.43%（5/7），但參考標籤中的 High Urgency 只有 7 筆。
 
-儲存庫提供設計文件、去除個案資訊的報表摘錄及可重算彙總評估資料，未包含個案原文、識別碼、租戶設定、憑證、可部署雲端流程或本地 Power BI 專案。
+| 跨樣本穩定性 | Batch 1 | Batch 2 |
+|---|---:|---:|
+| Valid Outputs | 48/50 | 46/50 |
+| Repeat Contact Agreement | 95.83% | 95.65% |
+| Primary Friction Agreement | 77.08% | 52.17% |
 
-資料來源：[CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) 選定樣本。
+重複聯繫辨識穩定，主要痛點一致率則有明顯差異。評估樣本中資訊不透明被高估（AI 18 筆、參考標籤 9 筆），但這項偏差屬於受評估配置與樣本，不能直接推論至早期 180 筆 Dashboard。整體而言，系統可協助初步找出調查主題；痛點分布、交叉分析與優先排序仍需人工查核。
+
+此評估早於最後 F04 規則微調；因 AI 額度限制，完整回歸評估尚未完成。
+
+[評估方法](docs/evaluation-v2.2-latest.md) · [商業洞察可靠性](docs/evaluation-v2.2-latest.md#business-insight-reliability) · [彙總配對資料](evaluation/holdout-100/pairs.csv) · [評估指標](evaluation/holdout-100/metrics.csv) · [歷史模型比較](docs/model-evaluation.md)
+
+## 9. 限制與未來發展
+
+本專案是整合商業分析、LLM 資訊擷取、低程式碼自動化、資料建模與 AI 品質評估的作品集原型。它展示附證據、有人工作業把關的營運探索，不是已驗證的自動客訴處理或案件優先排序系統。
+
+主要限制包括：
+
+- 180 筆為選定樣本且混合不同開發批次，不代表三家銀行整體客訴母體；
+- 主要痛點一致率為 64.89%，且兩批評估樣本差異明顯；
+- 180 筆中有 103 筆待人工覆核，覆核負擔與價值尚未量測；
+- 100 筆評估曾用於模型迭代與選擇，參考標籤為 AI 輔助、經人工核可；
+- 最新 F04 微調尚未完成完整回歸評估；
+- 正式營運規模、工時節省、ROI 與客戶滿意度影響均未量測；以及
+- 若使用銀行內部客訴，仍需個資遮罩、存取控制、資料保存、模型變更審核與稽核紀錄。
+
+未來應先完成回歸測試、擴充人工確認的評估標籤、量測覆核時間與單位成本，並與分析人員驗證建議營運模式，再考慮自動分流或擴大部署。Copilot Studio Agent 是可能延伸方向，尚未實作。
+
+儲存庫包含設計文件、去識別化 Dashboard 摘錄與彙總評估資料，不包含客訴原文、個案識別碼、租戶設定、憑證、可部署流程或本地 Power BI 專案。
+
+資料來源：[CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) 選定紀錄。
